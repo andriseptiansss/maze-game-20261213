@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick — a lantern maze</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="board" width="920" height="800" aria-label="Emberwick maze board. Use arrow keys or W A S D to walk, click a corridor to pathfind there."></canvas>
+  <aside id="panel">
+    <h1>EMBERWICK</h1>
+    <p class="tag">Carry the lantern out. Gather embers to unbar the gate.</p>
+    <div class="stats">
+      <div><span>Level</span><strong id="hud-level">1</strong></div>
+      <div><span>Time left</span><strong id="hud-time">0:00</strong></div>
+      <div><span>Moves</span><strong id="hud-moves">0</strong></div>
+      <div><span>Score</span><strong id="hud-score">0</strong></div>
+      <div><span>Embers</span><strong id="hud-embers">0/0</strong></div>
+      <div><span>Hearts</span><strong id="hud-hearts">♥♥♥</strong></div>
+    </div>
+    <h2>Map — fills as you walk</h2>
+    <canvas id="minimap" width="300" height="188" aria-label="Explored map"></canvas>
+    <div class="bar"><i id="explore-bar"></i></div>
+    <p id="explore-label">Explored 0%</p>
+    <div class="buttons">
+      <button id="btn-hint" type="button">Hint path (H)</button>
+      <button id="btn-pause" type="button">Pause (P)</button>
+      <button id="btn-restart" type="button">Restart (R)</button>
+      <button id="btn-sound" type="button">Sound: on</button>
+    </div>
+    <div id="dpad" aria-label="Touch direction pad">
+      <button data-dir="up" type="button">▲</button>
+      <button data-dir="left" type="button">◀</button>
+      <button data-dir="down" type="button">▼</button>
+      <button data-dir="right" type="button">▶</button>
+    </div>
+    <p class="keys">Arrows / WASD walk · click a corridor to pathfind · swipe works too<br>
+    Space drops a chalk mark · H hint (−150) · P pause · R restart</p>
+    <p id="message" role="status" aria-live="polite"></p>
+  </aside>
+  <div id="overlay" hidden>
+    <div class="card">
+      <h2 id="overlay-title">Emberwick</h2>
+      <p id="overlay-body"></p>
+      <button id="overlay-button" type="button">Start</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
